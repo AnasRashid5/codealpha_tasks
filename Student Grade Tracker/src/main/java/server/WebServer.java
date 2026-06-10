@@ -23,7 +23,7 @@ import main.java.util.JsonHelper;
  */
 public class WebServer {
 
-    private static final int PORT = 8080;
+    private static final int PORT = 8082;
     private final GradeTrackerController controller;
     private final Path webRoot;
 
