@@ -1,5 +1,6 @@
 package com.chatbot.chatbot.nlp;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -8,10 +9,13 @@ import java.net.http.HttpResponse;
 
 @Component
 public class AIEngine {
+    @Value("${groq.api.key}")
 
+    // private static final String API_KEY = System.getenv("GROQ_API_KEY");
+    // private static final String API_KEY =
+    // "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";
+    private String API_KEY;
     private static final String API_URL = "https://api.groq.com/openai/v1/chat/completions";
-    private static final String API_KEY = System.getenv("GROQ_API_KEY");
-    // private static final String API_KEY = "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";
     private static final String MODEL = "llama-3.3-70b-versatile";
 
     private final HttpClient httpClient = HttpClient.newHttpClient();
