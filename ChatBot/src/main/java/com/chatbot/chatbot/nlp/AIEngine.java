@@ -10,7 +10,8 @@ import java.net.http.HttpResponse;
 public class AIEngine {
 
     private static final String API_URL = "https://api.groq.com/openai/v1/chat/completions";
-    private static final String API_KEY = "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";
+    private static final String API_KEY = System.getenv("GROQ_API_KEY");
+    // private static final String API_KEY = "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";
     private static final String MODEL = "llama-3.3-70b-versatile";
 
     private final HttpClient httpClient = HttpClient.newHttpClient();
